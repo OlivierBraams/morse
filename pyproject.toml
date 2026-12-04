@@ -9,13 +9,15 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "click>=8.5.1",
+    "numpy>=2.5.5",
     "pyserial>=3.5",
     "pyvisa>=1.16.2",
     "pyvisa-py>=0.8.1",
+    "zeroconf>=0.154.0",
 ]
 
 [project.scripts]
-morse = "morse:main"
+morse = "morse.sender.view:cmd_group"
 recv = "morse.receiver.view:cmd_group"
 
 [build-system]
