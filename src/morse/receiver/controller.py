@@ -10,6 +10,8 @@ def list_resources():
     """
     return rm.list_resources()
 
+print(list_resources())
+
 
 class ArduinoVISADevice:
     """this is the class the arduino controller that controls and accesses the arduino.
@@ -25,7 +27,6 @@ class ArduinoVISADevice:
             read_termination="\r\n",
             write_termination="\n"
         )
-        self.voltage_con = (3.300/1023)
 
     def get_identification(self):
         """this checks the identification of the arduino and returns it.
@@ -61,36 +62,7 @@ class ArduinoVISADevice:
             int: value of the input on given channel.
         """
         return self.device.query(f"MEAS:CH{channel}?")
-
-    def get_input_voltage(self,channel):
-        """this function gets the input value in units of voltage through a conversion.
-
-        Args:
-            channel (int): number of channel to get value from.
-
-        Returns:
-            float: this is the voltage thats on the given channel.
-        """
-        return (int(self.get_input_value(channel)) * self.voltage_con)
-
-    def set_output_voltage(self,voltage):
-        """function that sets the output value on channel 0 with a given voltage conversion.
-
-        Args:
-            voltage (float): this is the voltage you want to put on output channel 0.
-
-        Returns:
-            int: value thats on the output in value.
-        """
-        return self.device.query(f"OUT:CH0 {int(voltage/self.voltage_con)}")
     
-    def get_output_voltage(self):
-        """this is the function that gets the output value in units of voltage, how much voltage is on channel 0.
-
-        Returns:
-            float: this is the voltage thats on the output.
-        """
-        return (int(self.device.query("OUT:CH0?")) * self.voltage_con)
 
     def close_control(self):
         self.device.query("OUT:CH0 0")
