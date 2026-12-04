@@ -51,11 +51,14 @@ class model:
 
         return cipher
 
-    def main(self):
-        message = "Hello World"
+    def message(self):
+        self.message = input("Enter the message you want to send: ")
+        return self.message
+
+
+    def main(self, message):
         result = self.encrypt(message.upper())
         print (result)
+        
 
 
-morse = model()
-morse.main()

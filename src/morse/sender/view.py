@@ -2,6 +2,7 @@ import click
 import pyvisa
 
 from morse.sender.model import model
+m = model()
 
 @click.group()
 def cmd_group():
@@ -21,17 +22,10 @@ def list():
     print(ports)
 
 @cmd_group.command()
-def start():
+@click.argument('message')
+def message(message):
     """
-    Start the experiment.
-    """
-    m = model()
-    m.start()
-
-@cmd_group.command()
-def stop():
-    """
-    Stop the experiment.
+    Send a message in Morse code.
     """
     m = model()
-    m.stop()
+    m.main(message)
