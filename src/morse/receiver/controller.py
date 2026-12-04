@@ -10,8 +10,6 @@ def list_resources():
     """
     return rm.list_resources()
 
-print(list_resources())
-
 
 class ArduinoVISADevice:
     """this is the class the arduino controller that controls and accesses the arduino.
