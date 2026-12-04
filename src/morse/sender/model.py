@@ -1,4 +1,5 @@
 import numpy as np
+import time
 
 from morse.sender.controller import ArduinoVISADevice
 
@@ -30,7 +31,7 @@ class model:
                     '1':'.----', '2':'..---', '3':'...--',
                     '4':'....-', '5':'.....', '6':'-....',
                     '7':'--...', '8':'---..', '9':'----.',
-                    '0':'-----', ', ':'--..--', '.':'.-.-.-',
+                    '0':'-----', ',':'--..--', '.':'.-.-.-',
                     '?':'..--..', '/':'-..-.', '-':'-....-',
                     '(':'-.--.', ')':'-.--.-'}
 
@@ -56,9 +57,31 @@ class model:
         return self.message
 
 
+    def send_message(self, message):
+        confirm = input(f"Are you sure you want to send the message '{message}'? (y/n): ")
+        if confirm.lower() == 'y':
+            print("Working on it!")
+            morse_message = self.encrypt(message.upper())
+            for symbol in morse_message:
+                if symbol == '.':
+                    self.arduino.set_output_value(1023)  # Turn on for dot
+                    time.sleep(0.2)  # Duration of dot
+                    self.arduino.set_output_value(0)  # Turn off
+                    time.sleep(0.2)  # Space between symbols
+                elif symbol == '-':
+                    self.arduino.set_output_value(1023)  # Turn on for dash
+                    time.sleep(0.6)  # Duration of dash
+                    self.arduino.set_output_value(0)  # Turn off
+                    time.sleep(0.2)  # Space between symbols
+                elif symbol == ' ':
+                    time.sleep(0.6)  # Space between letters
+            print("Message sent!")
+            
+
     def main(self, message):
-        result = self.encrypt(message.upper())
-        print (result)
-        
+            result = self.encrypt(message.upper())
+            print (f"Encrypted message for {message}: {result}")
+            self.send_message(message)
+    
 
 

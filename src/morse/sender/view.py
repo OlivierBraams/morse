@@ -23,7 +23,7 @@ def list():
 
 @cmd_group.command()
 @click.argument('message')
-def message(message):
+def send(message):
     """
     Send a message in Morse code.
     """
