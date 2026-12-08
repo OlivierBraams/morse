@@ -12,28 +12,17 @@ dependencies = [
     "numpy>=2.5.5",
     "pyqtgraph>=0.14.0",
     "pyserial>=3.5",
-<<<<<<< HEAD
     "pyside6-essentials>=6.12.1",
-=======
-    "pyside6>=6.12.1",
->>>>>>> d019593aeda714e80ee64fd928dfa890c1fe61fe
     "pyvisa>=1.16.2",
     "pyvisa-py>=0.8.1",
-    "zeroconf>=0.154.0",
+    "zeroconf>=0.154.0"
 ]
 
 [project.scripts]
-<<<<<<< HEAD
 morse = "morse.sender.CLI_view:cmd_group"
-=======
-morse = "morse.sender.view:cmd_group"
 recv = "morse.receiver.view:cmd_group"
-<<<<<<< HEAD
->>>>>>> 4e1dd9fd3ded0e70118e1f07b181ee421bf8e981
-=======
 guir = "morse.receiver.gui:main"
 gui = "morse.gui:main"
->>>>>>> d019593aeda714e80ee64fd928dfa890c1fe61fe
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
