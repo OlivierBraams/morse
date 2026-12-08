@@ -11,6 +11,7 @@ dependencies = [
     "click>=8.5.1",
     "numpy>=2.5.5",
     "pyserial>=3.5",
+    "pyside6>=6.12.1",
     "pyvisa>=1.16.2",
     "pyvisa-py>=0.8.1",
     "zeroconf>=0.154.0",
@@ -19,6 +20,8 @@ dependencies = [
 [project.scripts]
 morse = "morse.sender.view:cmd_group"
 recv = "morse.receiver.view:cmd_group"
+guir = "morse.receiver.gui:main"
+gui = "morse.gui:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
