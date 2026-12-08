@@ -17,7 +17,7 @@ class model:
         Args:
             poort (int): asks which of the ports is connected to the arduino
         """
-        self.arduino = ArduinoVISADevice("ASRL/dev/cu.usbmodem101::INSTR")
+        self.arduino = ArduinoVISADevice("ASRL/dev/cu.usbmodem14201::INSTR")
 
         self.MORSE_CODE_DICT = { 'A':'.-', 'B':'-...',
                     'C':'-.-.', 'D':'-..', 'E':'.',
