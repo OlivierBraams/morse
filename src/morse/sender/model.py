@@ -84,4 +84,5 @@ class model:
             self.send_message(message)
     
 
-
+arduino = ArduinoVISADevice("ASRL/dev/cu.usbmodem101::INSTR")
+arduino.set_output_value(1023)
