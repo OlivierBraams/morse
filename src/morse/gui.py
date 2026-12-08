@@ -18,6 +18,7 @@ class UserInterface(QtWidgets.QMainWindow):
 
         self.textEdit = QtWidgets.QTextEdit()
         vboxmain.addWidget(self.textEdit)
+        self.textEdit.setReadOnly(True)
 
         hbox = QtWidgets.QHBoxLayout()
         vboxmain.addLayout(hbox)
@@ -72,9 +73,13 @@ class UserInterface(QtWidgets.QMainWindow):
 
         self.buttonsend.clicked.connect(self.send_message)
 
+        self.clearbutton = QtWidgets.QPushButton("Clear history")
+        vboxmain.addWidget(self.clearbutton)
+
         self.exit = QtWidgets.QPushButton("Close")
         vboxmain.addWidget(self.exit)
 
+        self.clearbutton.clicked.connect(self.clearText)
         self.exit.clicked.connect(self.exitButton)
 
     @Slot()
@@ -89,6 +94,10 @@ class UserInterface(QtWidgets.QMainWindow):
     @Slot()
     def changeIndexsend(self):
         self.m = model(self.devices2.currentText())
+
+    @Slot()
+    def clearText(self):
+        self.textEdit.clear()
 
     @Slot()
     def send_message(self):
