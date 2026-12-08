@@ -19,7 +19,12 @@ dependencies = [
 ]
 
 [project.scripts]
+<<<<<<< HEAD
 morse = "morse.sender.CLI_view:cmd_group"
+=======
+morse = "morse.sender.view:cmd_group"
+recv = "morse.receiver.view:cmd_group"
+>>>>>>> 4e1dd9fd3ded0e70118e1f07b181ee421bf8e981
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]

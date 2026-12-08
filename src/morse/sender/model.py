@@ -76,6 +76,23 @@ class model:
                 elif symbol == ' ':
                     time.sleep(0.6)  # Space between letters
             print("Message sent!")
+
+    def send_message_GUI(self, message):        
+        morse_message = self.encrypt(message.upper())
+        for symbol in morse_message:
+            if symbol == '.':
+                self.arduino.set_output_value(1023)  # Turn on for dot
+                time.sleep(0.2)  # Duration of dot
+                self.arduino.set_output_value(0)  # Turn off
+                time.sleep(0.2)  # Space between symbols
+            elif symbol == '-':
+                self.arduino.set_output_value(1023)  # Turn on for dash
+                time.sleep(0.6)  # Duration of dash
+                self.arduino.set_output_value(0)  # Turn off
+                time.sleep(0.2)  # Space between symbols
+            elif symbol == ' ':
+                time.sleep(0.6)  # Space between letters
+     
             
 
     def main(self, message):
@@ -85,4 +102,4 @@ class model:
     
 
 arduino = ArduinoVISADevice("ASRL/dev/cu.usbmodem101::INSTR")
-arduino.set_output_value(1023)
+arduino.set_output_value(0)

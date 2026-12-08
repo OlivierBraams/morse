@@ -4,6 +4,7 @@ import pyqtgraph as pg
 from PySide6 import QtWidgets
 from PySide6.QtCore import Slot
 import numpy as np
+import time
 
 
 from morse.sender.model import model
@@ -39,9 +40,24 @@ class UserInterface(QtWidgets.QMainWindow):
         vbox = QtWidgets.QVBoxLayout()
         central_widget.setLayout(vbox)
 
-        textedit = QtWidgets.QLineEdit()
-        vbox.addWidget(textedit)
+        self.textedit = QtWidgets.QLineEdit()
+        vbox.addWidget(self.textedit)
 
+
+        hbox = QtWidgets.QHBoxLayout()
+        vbox.addLayout(hbox)
+
+        button = QtWidgets.QPushButton("Send")
+        hbox.addWidget(button)
+        button.clicked.connect(self.send_message)
+
+
+    @Slot()
+    def send_message(self):
+        message = self.textedit.text()
+        m.send_message_GUI(message)
+
+       
 
 def main():
     """Initialize the Qt application, display the user interface
