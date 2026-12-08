@@ -38,7 +38,5 @@ class ArduinoVISADevice:
         return self.device.query(f"OUT:CH0 {waarde}")
 
 
-arduino = ArduinoVISADevice("ASRL/dev/cu.usbmodem101::INSTR")
-
 
 

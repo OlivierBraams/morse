@@ -10,8 +10,6 @@ import time
 from morse.sender.model import model
 m = model()
 
-
-
 # PyQtGraph global options
 pg.setConfigOption("background", "w")
 pg.setConfigOption("foreground", "k")

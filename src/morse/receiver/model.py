@@ -30,6 +30,7 @@ class Receiver():
         self.device = ArduinoVISADevice(port)
         self.event = threading.Event()
         self.endsentence = False
+        self.realsentence = []
 
     def startThread(self):
         self.thread_rec = threading.Thread(
@@ -61,19 +62,20 @@ class Receiver():
                 self.sentence.append(self.word)
                 self.sentence.append([[100]])
                 self.word = []
-            if (time.time() - off_time) > 2 and self.sentence and on_time == 0:
+            if (time.time() - off_time) > 1.5 and self.sentence and on_time == 0 and self.endsentence is not True:
                 self.sentence.append(r"\n")
                 self.endsentence = True
+                self.realsentence = self.sentence
+                self.sentence = []
 
         self.device.set_output_value(0)
         return self.getSentence()
         
     def getSentence(self):
-        morse_sentence = self.sentence
         sentence = ""
         letter = ""
         word = ""
-        for i in morse_sentence:
+        for i in self.realsentence:
             if i == r"\n":
                 self.endsentence = False
                 break
@@ -89,7 +91,9 @@ class Receiver():
                 letter = ""
             sentence += word
             word = ""
+        self.realsentence = []
         return sentence.lower()
 
 def printDevices():
+    return list_resources()
     print(list_resources())

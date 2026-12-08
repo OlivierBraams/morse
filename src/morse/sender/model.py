@@ -1,23 +1,21 @@
 import numpy as np
 import time
+import threading
 
 from morse.sender.controller import ArduinoVISADevice
-
-
-
 
 class model:
     """
     the class that gives the commands to the arduino, takes the output and gives an input. 
     this class is imported in the model for further calculations
     """
-    def __init__(self):
+    def __init__(self,port):
         """class begins with the init method, where a couple of variables are defined 
 
         Args:
             poort (int): asks which of the ports is connected to the arduino
         """
-        self.arduino = ArduinoVISADevice("ASRL/dev/cu.usbmodem14201::INSTR")
+        self.arduino = ArduinoVISADevice(port)
 
         self.MORSE_CODE_DICT = { 'A':'.-', 'B':'-...',
                     'C':'-.-.', 'D':'-..', 'E':'.',
@@ -34,6 +32,8 @@ class model:
                     '0':'-----', ',':'--..--', '.':'.-.-.-',
                     '?':'..--..', '/':'-..-.', '-':'-....-',
                     '(':'-.--.', ')':'-.--.-'}
+
+        self.running = False
 
     def encrypt(self, message):
         cipher = ''
@@ -56,26 +56,30 @@ class model:
         self.message = input("Enter the message you want to send: ")
         return self.message
 
+    def startSend(self,message):
+
+        self.send_thread = threading.Thread(
+            target=self.send_message, args=(message,),daemon=True
+        )
+        self.send_thread.start()
 
     def send_message(self, message):
-        confirm = input(f"Are you sure you want to send the message '{message}'? (y/n): ")
-        if confirm.lower() == 'y':
-            print("Working on it!")
-            morse_message = self.encrypt(message.upper())
-            for symbol in morse_message:
-                if symbol == '.':
-                    self.arduino.set_output_value(1023)  # Turn on for dot
-                    time.sleep(0.2)  # Duration of dot
-                    self.arduino.set_output_value(0)  # Turn off
-                    time.sleep(0.2)  # Space between symbols
-                elif symbol == '-':
-                    self.arduino.set_output_value(1023)  # Turn on for dash
-                    time.sleep(0.6)  # Duration of dash
-                    self.arduino.set_output_value(0)  # Turn off
-                    time.sleep(0.2)  # Space between symbols
-                elif symbol == ' ':
-                    time.sleep(0.6)  # Space between letters
-            print("Message sent!")
+        morse_message = self.encrypt(message.upper())
+        for symbol in morse_message:
+            if symbol == '.':
+                self.arduino.set_output_value(1023)  # Turn on for dot
+                time.sleep(0.2)  # Duration of dot
+                self.arduino.set_output_value(0)  # Turn off
+                time.sleep(0.2)  # Space between symbols
+            elif symbol == '-':
+                self.arduino.set_output_value(1023)  # Turn on for dash
+                time.sleep(0.6)  # Duration of dash
+                self.arduino.set_output_value(0)  # Turn off
+                time.sleep(0.2)  # Space between symbols
+            elif symbol == ' ':
+                time.sleep(0.6)  # Space between letters
+
+        self.running = True
 
     def send_message_GUI(self, message):        
         morse_message = self.encrypt(message.upper())
@@ -99,7 +103,3 @@ class model:
             result = self.encrypt(message.upper())
             print (f"Encrypted message for {message}: {result}")
             self.send_message(message)
-    
-
-arduino = ArduinoVISADevice("ASRL/dev/cu.usbmodem101::INSTR")
-arduino.set_output_value(0)
